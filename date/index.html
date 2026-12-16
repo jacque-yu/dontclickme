@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E8DCDF">
+<title>Will you go out with me?</title>
+<meta name="description" content="A tiny ask.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Will you go out with me?">
+<meta property="og:description" content="A tiny ask.">
+<meta property="og:image" content="https://jacque-yu.github.io/dontclickme/date/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23F0A5A8' fill-opacity='.8' stroke='%23C9343F' stroke-width='3'%3E%3Cellipse cx='56' cy='28' rx='14' ry='26'/%3E%3Cellipse cx='56' cy='28' rx='14' ry='26' transform='rotate(72 50 50)'/%3E%3Cellipse cx='56' cy='28' rx='14' ry='26' transform='rotate(144 50 50)'/%3E%3Cellipse cx='56' cy='28' rx='14' ry='26' transform='rotate(216 50 50)'/%3E%3Cellipse cx='56' cy='28' rx='14' ry='26' transform='rotate(288 50 50)'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#E8DCDF;
+  --bg-top:#F3ECEC;
+  --card:#F8F5F3;
+  --ink:#1E1A1A;
+  --muted:#6F6567;
+  --red:#C9343F;
+  --red-dark:#A82732;
+  --green:#A9D6A0;
+  --green-ink:#1F3B1C;
+  --chip:#DDEBD6;
+  --chip-line:#B5CFAA;
+  --line:#DDD3D3;
+  --petal:#F0A5A8;
+  --serif:"New York",ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,"Noto Serif","Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --sans:system-ui,-apple-system,"PingFang SC","PingFang HK","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;min-height:100svh;
+  background:radial-gradient(120% 70% at 50% 0%,var(--bg-top) 0%,var(--bg) 60%);
+  background-attachment:fixed;
+  color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  display:flex;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 18px) 14px calc(env(safe-area-inset-bottom) + 18px);
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+.card{
+  position:relative;width:100%;max-width:430px;
+  background:var(--card);border-radius:30px;
+  box-shadow:0 1px 0 #fff inset,0 24px 60px -18px rgba(120,60,70,.28);
+  padding:30px 22px 28px;
+  overflow:hidden;
+}
+.screen{display:none;text-align:center}
+.screen.on{display:block;animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--muted)}
+.pill{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:5px 14px;background:#fff}
+.title{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(36px,10.4vw,46px);line-height:1.04;letter-spacing:-.015em;
+  margin-top:12px;
+}
+.title em{color:var(--red);font-style:italic}
+.sub{color:var(--muted);font-size:15px;margin-top:12px;min-height:1.5em}
+
+.badge{
+  position:absolute;top:16px;right:16px;z-index:3;
+  font-size:12px;font-weight:700;color:var(--red);
+  background:#fff;border:1.5px solid #F0D2D4;border-radius:999px;padding:3px 10px;
+}
+
+/* flower */
+.flower{display:block;width:150px;height:auto;margin:6px auto 0;overflow:visible}
+.flower.bloom{animation:bloom .9s cubic-bezier(.2,1.4,.4,1)}
+@keyframes bloom{0%{transform:scale(.6)}100%{transform:scale(1)}}
+
+/* the ask */
+.play{position:relative;margin-top:6px;min-height:90px}
+.ask{display:flex;align-items:center;justify-content:center;gap:12px}
+.yes{
+  --g:0;
+  width:calc(58% + var(--g) * 6%);max-width:100%;
+  min-height:calc(62px + var(--g) * 3px);
+  font-size:calc(24px + var(--g) * 1.6px);font-weight:800;letter-spacing:.04em;
+  background:var(--green);color:var(--green-ink);border-radius:18px;
+  box-shadow:0 6px 0 #8DBD84,0 14px 24px -10px rgba(60,110,50,.5);
+  transition:width .35s cubic-bezier(.2,1.3,.4,1),min-height .35s,font-size .35s,transform .1s,box-shadow .1s;
+}
+.yes:active{transform:translateY(4px);box-shadow:0 2px 0 #8DBD84}
+.no{
+  --s:1;
+  font-size:15px;font-weight:700;color:var(--muted);
+  background:#fff;border:1.5px solid var(--line);border-radius:999px;
+  padding:10px 18px;white-space:nowrap;
+  transform:scale(var(--s));
+  transition:transform .25s,opacity .3s;
+}
+.no.loose{position:absolute;z-index:2;transition:left .3s cubic-bezier(.2,1.3,.4,1),top .3s cubic-bezier(.2,1.3,.4,1),transform .25s,opacity .3s}
+.no.gone{opacity:0;pointer-events:none}
+
+/* buttons */
+.cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:56px;padding:0 28px;border-radius:16px;
+  font-size:17px;font-weight:800;
+  transition:transform .1s,box-shadow .1s,background .2s,color .2s,opacity .2s;
+}
+.cta.red{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--red-dark),0 14px 24px -12px rgba(150,30,40,.6)}
+.cta.green{background:var(--green);color:var(--green-ink);box-shadow:0 5px 0 #8DBD84}
+.cta:active{transform:translateY(4px);box-shadow:none}
+.cta:disabled{background:#E3EADF;color:#9AAA93;box-shadow:0 5px 0 #D3DCCE;cursor:default;transform:none}
+.cta.wide{width:100%;margin-top:24px}
+.ghost{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 22px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700;color:var(--muted)}
+
+/* plan */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;text-align:left}
+.lab{display:block;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--muted);margin:0 0 6px 4px}
+.field{position:relative;display:block}
+.field input{
+  display:block;width:100%;min-height:52px;
+  font:inherit;font-size:16px;font-weight:600;color:var(--ink);
+  background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:0 12px;
+  -webkit-appearance:none;appearance:none;
+}
+.field input:focus{border-color:var(--red);outline:none}
+.field .ph{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#A79C9E;font-weight:600;pointer-events:none}
+.field.filled .ph{display:none}
+.field:not(.filled) input{color:transparent}
+.field:not(.filled) input:focus{color:var(--ink)}
+.who{margin-top:14px;text-align:left}
+.field input[type=text]{color:var(--ink)}
+.field input::placeholder{color:#A79C9E}
+.plan-lab{margin-top:24px;margin-left:0}
+.sent{margin-top:12px;font-size:14px;color:var(--muted);min-height:1.4em}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:4px}
+.chip{
+  min-height:44px;padding:0 16px;border-radius:999px;
+  background:var(--chip);border:1.5px solid var(--chip-line);color:var(--green-ink);
+  font-size:15px;font-weight:700;
+  box-shadow:0 3px 0 var(--chip-line);
+  transition:background .15s,color .15s,transform .1s,box-shadow .1s;
+}
+.chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--chip-line)}
+.chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 3px 0 var(--red-dark)}
+
+/* letter */
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.tag{font-size:13px;font-weight:700;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px}
+.letter{
+  text-align:left;margin-top:18px;
+  font-family:var(--serif);font-size:17px;line-height:1.7;
+  background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px 20px 18px;
+}
+.letter p + p{margin-top:12px}
+.letter .sign{margin-top:16px}
+.letter .heart{color:var(--red)}
+
+/* falling petals + emoji burst */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.petal{
+  position:absolute;top:-30px;width:14px;height:18px;
+  background:var(--petal);opacity:.6;border-radius:70% 0 70% 0;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  0%{transform:translate(0,-20px) rotate(0)}
+  50%{transform:translate(var(--dx),50vh) rotate(200deg)}
+  100%{transform:translate(calc(var(--dx) * -.5),110vh) rotate(420deg)}
+}
+.pop{position:fixed;z-index:21;font-size:26px;pointer-events:none;will-change:transform,opacity}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:30;
+  transform:translate(-50%,16px);opacity:0;
+  background:var(--ink);color:#fff;font-size:14px;font-weight:600;
+  padding:10px 18px;border-radius:999px;max-width:calc(100vw - 40px);text-align:center;
+  transition:opacity .2s,transform .2s;pointer-events:none;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<main class="card" id="card">
+
+  <!-- 1. the ask -->
+  <section class="screen on" id="s1" aria-labelledby="t1">
+    <span class="badge" id="badge" hidden></span>
+    <p class="eyebrow" id="eb1">A TINY ASK</p>
+    <h1 class="title" id="t1">Will you go<br><em>out</em> with me?</h1>
+    <p class="sub" id="sub" aria-live="polite"></p>
+    <div class="play" id="play">
+      <svg class="flower" id="flower1" viewBox="0 0 200 230" aria-hidden="true"></svg>
+      <div class="ask">
+        <button class="yes" id="yes" type="button">YES</button>
+        <button class="no" id="no" type="button">No</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. confirmed -->
+  <section class="screen" id="s2" aria-labelledby="t2">
+    <p class="eyebrow pill">DATE CONFIRMED</p>
+    <h1 class="title" id="t2">Yay — it's a <em>date</em>.</h1>
+    <svg class="flower" id="flower2" viewBox="0 0 200 230" aria-hidden="true"></svg>
+    <p class="sub">I knew you had great taste 😎</p>
+    <button class="cta red" id="toPlan" type="button" style="margin-top:18px">Now let's plan it →</button>
+  </section>
+
+  <!-- 3. pick day, time & plan -->
+  <section class="screen" id="s3" aria-labelledby="t3">
+    <p class="eyebrow pill">LET'S MAKE IT OFFICIAL</p>
+    <h1 class="title" id="t3">Pick the <em>day</em>,<br><em>time</em> &amp; plan</h1>
+    <div class="row">
+      <div>
+        <span class="lab" id="dayLab">WHICH DAY?</span>
+        <label class="field" id="dayField"><input type="date" id="date" aria-labelledby="dayLab"><span class="ph">yyyy-mm-dd</span></label>
+      </div>
+      <div>
+        <span class="lab" id="timeLab">WHAT TIME?</span>
+        <label class="field" id="timeField"><input type="time" id="time" aria-labelledby="timeLab"><span class="ph">--:--</span></label>
+      </div>
+    </div>
+    <p class="lab plan-lab">THE PLAN</p>
+    <div class="chips" id="chips" role="group" aria-label="The plan"></div>
+    <button class="cta green wide" id="seal" type="button" disabled>Pick day, time &amp; plan ✍️</button>
+  </section>
+
+  <!-- 4. the letter -->
+  <section class="screen" id="s4" aria-labelledby="t4">
+    <p class="eyebrow pill" id="t4">A LITTLE LETTER FOR YOU</p>
+    <div class="tags" id="tags"></div>
+    <div class="letter" id="letter"></div>
+    <p class="sent" id="sent" aria-live="polite"></p>
+    <button class="cta red wide" id="share" type="button" style="margin-top:12px">Share the good news 🎉</button>
+    <button class="ghost" id="exit" type="button">Exit ↺</button>
+  </section>
+
+</main>
+
+<div class="sky" id="sky" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  /* ===== 可以改的地方 ===== */
+  const CONFIG = {
+    // 填你的 WhatsApp 号码（带国家码，只要数字，例如 "85291234567"），
+    // 对方按 Share the good news 就会直接打开和你的 WhatsApp 对话。
+    // 留空就用手机自带的分享 / 复制。
+    whatsapp: "",
+    // 信最后的署名
+    signature: "Me",
+    // 结果推送：每次有人点到最后，会发一条通知到这个 ntfy 频道
+    // 在 ntfy app 里订阅这个名字就能收到（服务器用默认的 ntfy.sh）
+    ntfyTopic: "dontclickme-k5qnxu2j9ilg"
+  };
+
+  const PLANS = [
+    { e: "🧖", t: "spa" },
+    { e: "🍸", t: "drink" },
+    { e: "💆", t: "deep spa" },
+    { e: "🥃", t: "deep drink" },
+    { e: "🛁", t: "deepdeep spa" },
+    { e: "🍾", t: "deepdeep drink" }
+  ];
+
+  const NO_LABEL = ["No", "Sure?", "Wait—", "Think again!", "Really?", "Last chance", "Last chance"];
+  const SUBS = [
+    "",
+    "Nice try — it dodged you.",
+    "Faster than romance.",
+    "No is wilting...",
+    "Still no? Cute.",
+    "So shy.",
+    "Almost there…",
+    "Yes is blooming, hm? 🌸"
+  ];
+  const MAX_DODGE = 7;
+  /* ====================== */
+
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- flower ----------
+  function drawFlower(svg) {
+    const NS = "http://www.w3.org/2000/svg";
+    let petals = "";
+    for (let i = 0; i < 5; i++) {
+      petals += `<g transform="rotate(${i * 72} 100 100)">
+        <path d="M100 100 C 86 76, 92 34, 118 22 C 140 40, 128 82, 100 100 Z" fill="#F0A5A8" fill-opacity=".55" stroke="#D97C80" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M100 100 C 106 76, 112 50, 118 26" fill="none" stroke="#D97C80" stroke-opacity=".45" stroke-width="1.1"/>
+      </g>`;
+    }
+    svg.innerHTML = `
+      <path d="M100 104 C 96 140, 106 176, 100 228" fill="none" stroke="#7FA86F" stroke-width="3" stroke-linecap="round"/>
+      <path d="M102 186 C 118 166, 146 164, 156 172 C 146 190, 120 196, 102 186 Z" fill="#A9D6A0" fill-opacity=".75" stroke="#7FA86F" stroke-width="1.6"/>
+      <g class="petals">${petals}<circle cx="100" cy="100" r="5.5" fill="#fff" stroke="#D97C80" stroke-width="1.6"/></g>`;
+    return svg.querySelector(".petals");
+  }
+  const spinners = [drawFlower($("#flower1")), drawFlower($("#flower2"))];
+  let angle = 0, speed = 16, lastT = performance.now();
+  function spin(t) {
+    const dt = Math.min(0.05, (t - lastT) / 1000); lastT = t;
+    angle = (angle + speed * dt) % 360;
+    spinners.forEach(g => g.setAttribute("transform", `rotate(${angle.toFixed(2)} 100 100)`));
+    requestAnimationFrame(spin);
+  }
+  if (!reduce) requestAnimationFrame(spin);
+
+  // ---------- helpers ----------
+  let toastTimer;
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 1900);
+  }
+  function show(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
+    window.scrollTo({ top: 0 });
+  }
+  function petals(count = 28) {
+    if (reduce) return;
+    const sky = $("#sky");
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("span");
+      p.className = "petal";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+      p.style.animationDuration = (4 + Math.random() * 4) + "s";
+      p.style.animationDelay = (Math.random() * 1.6) + "s";
+      const s = 0.6 + Math.random() * 0.8;
+      p.style.width = 14 * s + "px"; p.style.height = 18 * s + "px";
+      p.addEventListener("animationend", () => p.remove());
+      sky.append(p);
+    }
+  }
+  function burst(el) {
+    if (reduce) return;
+    const r = el.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const set = ["💖", "💛", "💚", "💙", "💜", "✨", "💗"];
+    for (let i = 0; i < 16; i++) {
+      const s = document.createElement("span");
+      s.className = "pop";
+      s.textContent = set[i % set.length];
+      s.style.left = cx - 13 + "px"; s.style.top = cy - 13 + "px";
+      document.body.append(s);
+      const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 120;
+      s.animate([
+        { transform: "translate(0,0) scale(.4)", opacity: 1 },
+        { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 40}px) scale(1.1)`, opacity: 1, offset: .6 },
+        { transform: `translate(${Math.cos(a) * d * 1.2}px,${Math.sin(a) * d + 60}px) scale(.9)`, opacity: 0 }
+      ], { duration: 1100 + Math.random() * 500, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => s.remove();
+    }
+  }
+  function buzz(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (_) {} }
+
+  // ---------- 1. the ask ----------
+  const play = $("#play"), yes = $("#yes"), no = $("#no"), badge = $("#badge"), sub = $("#sub");
+  let dodges = 0, lastDodge = 0;
+
+  function moveNo() {
+    const pr = play.getBoundingClientRect();
+    const yr = yes.getBoundingClientRect();
+    const w = no.offsetWidth, h = no.offsetHeight, pad = 4;
+    const cur = { x: no.offsetLeft, y: no.offsetTop };
+    let pick = null;
+    for (let i = 0; i < 50; i++) {
+      const x = pad + Math.random() * Math.max(1, pr.width - w - pad * 2);
+      const y = pad + Math.random() * Math.max(1, pr.height - h - pad * 2);
+      const ax = pr.left + x, ay = pr.top + y;
+      const hit = !(ax > yr.right + 8 || ax + w < yr.left - 8 || ay > yr.bottom + 8 || ay + h < yr.top - 8);
+      if (hit) continue;
+      pick = { x, y };
+      if (Math.hypot(x - cur.x, y - cur.y) > 90) break;
+    }
+    if (!pick) pick = { x: pad, y: pad };
+    no.style.left = pick.x + "px";
+    no.style.top = pick.y + "px";
+  }
+
+  function dodge() {
+    const now = performance.now();
+    if (dodges >= MAX_DODGE || now - lastDodge < 280) return;
+    lastDodge = now;
+    if (!no.classList.contains("loose")) {
+      const pr = play.getBoundingClientRect(), r = no.getBoundingClientRect();
+      no.style.left = (r.left - pr.left) + "px";
+      no.style.top = (r.top - pr.top) + "px";
+      no.classList.add("loose");
+      no.getBoundingClientRect();
+    }
+    dodges++;
+    badge.hidden = false;
+    badge.textContent = dodges + (dodges === 1 ? " dodge" : " dodges");
+    sub.textContent = SUBS[Math.min(dodges, SUBS.length - 1)];
+    yes.style.setProperty("--g", dodges);
+    speed = 16 + dodges * 38;
+    buzz(12);
+    if (dodges >= MAX_DODGE) {
+      no.classList.add("gone");
+      no.setAttribute("aria-hidden", "true");
+      no.tabIndex = -1;
+      return;
+    }
+    no.textContent = NO_LABEL[Math.min(dodges, NO_LABEL.length - 1)];
+    no.style.setProperty("--s", Math.max(0.45, 1 - dodges * 0.09).toFixed(2));
+    requestAnimationFrame(moveNo);
+  }
+
+  no.addEventListener("pointerdown", e => { e.preventDefault(); dodge(); });
+  no.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") dodge(); });
+  no.addEventListener("click", e => { e.preventDefault(); dodge(); });
+  addEventListener("resize", () => { if (no.classList.contains("loose") && dodges < MAX_DODGE) moveNo(); });
+
+  yes.addEventListener("click", () => {
+    buzz([30, 40, 80]);
+    burst(yes);
+    speed = 60;
+    setTimeout(() => {
+      show("s2");
+      const f = $("#flower2");
+      f.classList.remove("bloom"); void f.getBoundingClientRect(); f.classList.add("bloom");
+      petals(30);
+    }, reduce ? 0 : 380);
+  });
+
+  // ---------- 2 → 3 ----------
+  $("#toPlan").addEventListener("click", e => {
+    burst(e.currentTarget);
+    setTimeout(() => show("s3"), reduce ? 0 : 300);
+  });
+
+  // ---------- 3. pick ----------
+  const dateEl = $("#date"), timeEl = $("#time"), seal = $("#seal"), chips = $("#chips");
+  const pad2 = x => String(x).padStart(2, "0");
+  const today = new Date();
+  dateEl.min = today.getFullYear() + "-" + pad2(today.getMonth() + 1) + "-" + pad2(today.getDate());
+
+  const picked = new Set();
+  PLANS.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.dataset.i = i;
+    b.textContent = p.e + " " + p.t;
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => { picked.clear(); picked.add(i); sync(); });
+    chips.append(b);
+  });
+
+  function sync() {
+    chips.querySelectorAll(".chip[data-i]").forEach(b => b.setAttribute("aria-pressed", String(picked.has(+b.dataset.i))));
+    $("#dayField").classList.toggle("filled", !!dateEl.value);
+    $("#timeField").classList.toggle("filled", !!timeEl.value);
+    const ready = dateEl.value && timeEl.value && picked.size > 0;
+    seal.disabled = !ready;
+    seal.textContent = ready ? "Seal it with a letter ❤️" : "Pick day, time & plan ✍️";
+  }
+  ["input", "change"].forEach(ev => { dateEl.addEventListener(ev, sync); timeEl.addEventListener(ev, sync); });
+  sync();
+
+  // ---------- 4. letter ----------
+  let result = null;
+  function fmtDate(v) {
+    const [y, m, d] = v.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    return {
+      en: dt.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" }),
+      zh: m + "月" + d + "日（星期" + "日一二三四五六"[dt.getDay()] + "）"
+    };
+  }
+  function fmtTime(v) {
+    const [h, mi] = v.split(":").map(Number);
+    return (h % 12 || 12) + ":" + pad2(mi) + " " + (h < 12 ? "AM" : "PM");
+  }
+  function joinZh(list) {
+    if (list.length < 2) return list.join("");
+    return list.slice(0, -1).join("、") + "，最后" + list[list.length - 1];
+  }
+
+  seal.addEventListener("click", () => {
+    if (seal.disabled) return;
+    const d = fmtDate(dateEl.value), t = fmtTime(timeEl.value);
+    const plan = PLANS[[...picked][0]];
+    result = { d, t, plan };
+
+    const tags = $("#tags");
+    tags.innerHTML = "";
+    [["📅", d.en], ["⏰", t], [plan.e, plan.t]]
+      .forEach(([e, s]) => { const span = document.createElement("span"); span.className = "tag"; span.textContent = e + " " + s; tags.append(span); });
+
+    const L = $("#letter");
+    L.innerHTML = "";
+    const lines = [
+      "Dear you,",
+      "So.. it's official. It's a date!",
+      "Let's meet " + d.en + " at " + t + ", for " + plan.t + ".",
+      "I promise good vibes, terrible jokes, and my very best self.",
+      "I already can't stop smiling. See you there."
+    ];
+    lines.forEach(s => { const p = document.createElement("p"); p.textContent = s; L.append(p); });
+    const sign = document.createElement("p");
+    sign.className = "sign";
+    sign.innerHTML = "Yours (a little nervously),<br>— <span></span> <span class=\"heart\">♥</span>";
+    sign.querySelector("span").textContent = CONFIG.signature;
+    L.append(sign);
+
+    show("s4");
+    petals(14);
+    report();
+  });
+
+  function report() {
+    const sent = $("#sent");
+    sent.textContent = "";
+    if (!CONFIG.ntfyTopic || !result) return;
+    const r = result;
+    const body = [
+      "有人点到最后了 💌（out with me 那页）",
+      "📅 " + r.d.zh + " " + r.t,
+      "📍 " + r.plan.e + " " + r.plan.t,
+      "No 躲了 " + dodges + " 次"
+    ].join("\n");
+    const url = "https://ntfy.sh/" + encodeURIComponent(CONFIG.ntfyTopic) +
+      "?t=" + encodeURIComponent("Will you go out with me? 有新结果") + "&tags=love_letter";
+    fetch(url, { method: "POST", body, keepalive: true })
+      .then(res => { if (res.ok) sent.textContent = "psst — I got your answer 💌"; })
+      .catch(() => {});
+  }
+
+  function message() {
+    const r = result;
+    return [
+      "YES! It's a date 💌",
+      "📅 " + r.d.en + " at " + r.t,
+      r.plan.e + " " + r.plan.t
+    ].join("\n");
+  }
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.append(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (_) {}
+      ta.remove();
+      return ok;
+    }
+  }
+  $("#share").addEventListener("click", async e => {
+    if (!result) return;
+    burst(e.currentTarget);
+    const text = message();
+    const num = CONFIG.whatsapp.replace(/\D/g, "");
+    if (num) { location.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(text); return; }
+    if (navigator.share) {
+      try { await navigator.share({ text }); return; }
+      catch (err) { if (err && err.name === "AbortError") return; }
+    }
+    toast(await copy(text) ? "Copied — paste it to me 💌" : "Screenshot it and send it to me!");
+  });
+
+  $("#exit").addEventListener("click", () => {
+    dodges = 0; lastDodge = 0; speed = 16; result = null;
+    badge.hidden = true; sub.textContent = SUBS[0];
+    no.className = "no"; no.removeAttribute("style"); no.removeAttribute("aria-hidden"); no.tabIndex = 0; no.textContent = NO_LABEL[0];
+    yes.style.setProperty("--g", 0);
+    dateEl.value = ""; timeEl.value = ""; picked.clear(); sync();
+    $("#sent").textContent = "";
+    show("s1");
+  });
+})();
+</script>
+</body>
+</html>
